@@ -156,6 +156,21 @@ def parse_pytest_summary(output: str) -> dict:
     }
 
 
+def parse_go_summary(output: str) -> dict:
+    passed = len(re.findall(r"^--- PASS:", output, flags=re.M))
+    failed = len(re.findall(r"^--- FAIL:", output, flags=re.M))
+    skipped = len(re.findall(r"^--- SKIP:", output, flags=re.M))
+    if passed + failed + skipped == 0:
+        return {"total": None, "passed": None, "failed": None, "skipped": None, "errors": None}
+    return {
+        "total": passed + failed + skipped,
+        "passed": passed,
+        "failed": failed,
+        "skipped": skipped,
+        "errors": 0,
+    }
+
+
 def tail(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
@@ -226,6 +241,8 @@ def main() -> int:
     framework = (test_cfg.get("framework") or "").lower()
     if framework == "pytest" or "pytest" in test_command:
         summary = parse_pytest_summary(test_stdout + "\n" + test_stderr)
+    elif framework in ("go test", "go") or "go test" in test_command:
+        summary = parse_go_summary(test_stdout + "\n" + test_stderr)
     else:
         summary = {"total": None, "passed": None, "failed": None, "skipped": None, "errors": None}
 

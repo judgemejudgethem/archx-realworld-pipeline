@@ -17,7 +17,7 @@
     "setup_workdir": ".",
     "workdir": ".",
     "setup_commands": [],
-    "test_command": "go test ./...",
+    "test_command": "go test -v ./...",
     "timeout_minutes": 30
   }
 }
