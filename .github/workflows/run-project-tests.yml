@@ -1,0 +1,92 @@
+name: Run project tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: "Job id (matches jobs/<id>.json)"
+        required: true
+        type: string
+      platforms:
+        description: "Optional comma-separated runner labels override"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-tests-${{ inputs.project_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.meta.outputs.matrix }}
+      language: ${{ steps.meta.outputs.language }}
+      runtime_version: ${{ steps.meta.outputs.runtime_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build runner matrix
+        id: meta
+        shell: bash
+        env:
+          PROJECT_ID: ${{ inputs.project_id }}
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          pid = os.environ["PROJECT_ID"]
+          job = json.load(open(f"jobs/{pid}.json", encoding="utf-8"))
+          test = job["test"]
+          override = [p.strip() for p in os.environ.get("PLATFORMS", "").split(",") if p.strip()]
+          platforms = override or test["platforms"]
+          language = test.get("language", "python")
+          default_versions = {"python": "3.12", "javascript": "20", "typescript": "20", "go": "stable", "rust": "stable"}
+          runtime_version = str(test.get("runtime_version") or default_versions.get(language, "stable"))
+          matrix = {"include": [{"runner": p} for p in platforms]}
+          print(f"matrix={json.dumps(matrix)}")
+          print(f"language={language}")
+          print(f"runtime_version={runtime_version}")
+          PY
+
+  test:
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        if: needs.prepare.outputs.language == 'python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ needs.prepare.outputs.runtime_version }}
+      - name: Set up Node
+        if: needs.prepare.outputs.language == 'javascript' || needs.prepare.outputs.language == 'typescript'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.prepare.outputs.runtime_version }}
+      - name: Set up Go
+        if: needs.prepare.outputs.language == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ needs.prepare.outputs.runtime_version }}
+      - name: Run project tests
+        env:
+          PROJECT_ID: ${{ inputs.project_id }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: python .github/scripts/run_project.py
+      - name: Upload result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ inputs.project_id }}-${{ matrix.runner }}
+          path: |
+            pipeline/results/${{ inputs.project_id }}__*.json
+            pipeline/results/${{ inputs.project_id }}__*.log
+          retention-days: 7
+          if-no-files-found: ignore
