@@ -1,0 +1,23 @@
+{
+  "project_id": "jsonparser",
+  "source": {
+    "repo": "buger/jsonparser",
+    "commit_sha": "c3ae34c5c8d5b9193be7921c98221b8b858646a3"
+  },
+  "test": {
+    "language": "go",
+    "runtime_version": "1.25",
+    "runtime": "Go 1.25 (module declares go 1.13; stdlib-only)",
+    "framework": "go test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-latest"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "go test ./...",
+    "timeout_minutes": 30
+  }
+}

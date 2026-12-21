@@ -1,0 +1,26 @@
+{
+  "project_id": "marko",
+  "source": {
+    "repo": "frostming/marko",
+    "commit_sha": "6d28d24619002b4fd62badbc3ee6a10ffc506909"
+  },
+  "test": {
+    "language": "python",
+    "runtime": "Python 3.12 (project requires >=3.10)",
+    "framework": "pytest",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-latest"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "python -m pip install --upgrade pip",
+      "python -m pip install -e \".[toc,codehilite,repr]\"",
+      "python -m pip install pytest"
+    ],
+    "test_command": "python -m pytest -q tests",
+    "timeout_minutes": 30
+  }
+}
