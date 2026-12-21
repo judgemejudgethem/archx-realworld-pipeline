@@ -12,7 +12,7 @@
     "platforms": [
       "ubuntu-latest",
       "windows-latest",
-      "macos-latest"
+      "macos-15-intel"
     ],
     "setup_workdir": ".",
     "workdir": ".",
