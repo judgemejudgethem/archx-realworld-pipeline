@@ -1,0 +1,37 @@
+{
+  "project_id": "mailpit",
+  "source": {
+    "repo": "axllent/mailpit",
+    "commit_sha": "1f1ccd007e399c83911634a56ba42edf9ae2bbf5"
+  },
+  "test": {
+    "language": "go",
+    "runtime_version": "1.26",
+    "framework": "go test + node:test",
+    "extra_runtimes": [
+      {
+        "language": "node",
+        "runtime_version": "22"
+      }
+    ],
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "npm ci",
+      "go mod download"
+    ],
+    "setup_commands_by_platform": {
+      "macos": [
+        "sudo ifconfig lo0 alias 127.0.0.2 up",
+        "sudo ifconfig lo0 alias 127.0.0.3 up"
+      ]
+    },
+    "test_command": "go test -v ./cmd ./config ./internal/auth ./internal/connlimit ./internal/dump ./internal/healthcheck ./internal/html2text ./internal/htmlcheck ./internal/linkcheck ./internal/logger ./internal/mimeparser ./internal/openapi ./internal/pop3 ./internal/prometheus ./internal/rspamd ./internal/shortuuid ./internal/smtpd ./internal/smtpd/chaos ./internal/snakeoil ./internal/spamassassin ./internal/spamassassin/spamc ./internal/spamassassin/postmark ./internal/stats ./internal/storage ./internal/thumbnail ./internal/tools ./server ./server/apiv1 ./server/handlers ./server/websockets ./sendmail/cmd && npm test",
+    "timeout_minutes": 30
+  }
+}

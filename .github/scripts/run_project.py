@@ -35,7 +35,7 @@ def load_definition(project_id: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run_cmd(cmd: str, cwd: Path, timeout_s: float) -> tuple[int, str, str, bool]:
+def run_cmd(cmd: str, cwd: Path, timeout_s: float, extra_env: dict | None = None) -> tuple[int, str, str, bool]:
     env = os.environ.copy()
     env.update(
         {
@@ -46,6 +46,8 @@ def run_cmd(cmd: str, cwd: Path, timeout_s: float) -> tuple[int, str, str, bool]
             "PIP_NO_INPUT": "1",
         }
     )
+    if extra_env:
+        env.update({str(k): str(v) for k, v in extra_env.items()})
     try:
         proc = subprocess.run(
             cmd,
@@ -201,8 +203,11 @@ def main() -> int:
     setup_exit_code = 0
     t0 = time.monotonic()
 
-    for cmd in test_cfg.get("setup_commands", []):
-        rc, out, err, timed_out = run_cmd(cmd, setup_workdir, 900)
+    extra_env = test_cfg.get("env", {})
+    setup_cmds = list(test_cfg.get("setup_commands", []))
+    setup_cmds += list(test_cfg.get("setup_commands_by_platform", {}).get(platform, []))
+    for cmd in setup_cmds:
+        rc, out, err, timed_out = run_cmd(cmd, setup_workdir, 900, extra_env)
         setup_stdout_parts.append(f"$ {cmd}\n{out}")
         setup_stderr_parts.append(f"$ {cmd}\n{err}")
         if rc != 0:
@@ -221,7 +226,7 @@ def main() -> int:
         exit_code = setup_exit_code
     else:
         timeout_s = float(test_cfg.get("timeout_minutes", 30)) * 60
-        rc, test_stdout, test_stderr, timed_out = run_cmd(test_command, test_workdir, timeout_s)
+        rc, test_stdout, test_stderr, timed_out = run_cmd(test_command, test_workdir, timeout_s, extra_env)
         exit_code = rc
         if timed_out:
             status = "timeout"

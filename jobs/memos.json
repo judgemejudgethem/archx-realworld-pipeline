@@ -1,0 +1,35 @@
+{
+  "project_id": "memos",
+  "source": {
+    "repo": "usememos/memos",
+    "commit_sha": "bb7280641e8dfb6451e6c3d5ac6fd9ac73c21d2b"
+  },
+  "test": {
+    "language": "go",
+    "runtime_version": "1.27.4",
+    "framework": "go test + vitest",
+    "extra_runtimes": [
+      {
+        "language": "node",
+        "runtime_version": "24"
+      }
+    ],
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "npm install -g pnpm@11.0.1",
+      "cd web && pnpm install --frozen-lockfile",
+      "go mod download"
+    ],
+    "env": {
+      "DRIVER": "sqlite"
+    },
+    "test_command": "go test -v ./... && cd web && pnpm test",
+    "timeout_minutes": 45
+  }
+}
