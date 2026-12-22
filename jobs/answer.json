@@ -7,7 +7,7 @@
   "test": {
     "language": "go",
     "runtime_version": "1.25.0",
-    "framework": "go test + node/vitest",
+    "framework": "go test + node:test + vitest",
     "extra_runtimes": [
       {
         "language": "node",
