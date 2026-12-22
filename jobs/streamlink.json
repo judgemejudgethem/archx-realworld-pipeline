@@ -18,7 +18,7 @@
     "setup_commands": [
       "python -m pip install --upgrade pip",
       "python -m pip install -e .",
-      "python -m pip install pytest pytest-cov pytest-trio requests-mock freezegun versioningit"
+      "python -m pip install pytest pytest-cov pytest-trio requests-mock freezegun versioningit setuptools"
     ],
     "test_command": "python -m pytest -q",
     "timeout_minutes": 45
