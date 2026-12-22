@@ -1,0 +1,27 @@
+{
+  "project_id": "shiori",
+  "source": {
+    "repo": "go-shiori/shiori",
+    "commit_sha": "cc3fcc0d9c45a8620bad475c08a0aebc0831296c"
+  },
+  "test": {
+    "language": "go",
+    "runtime_version": "1.25.1",
+    "framework": "go test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "env": {
+      "CGO_ENABLED": "1"
+    },
+    "setup_commands": [
+      "go mod download"
+    ],
+    "test_command": "go test -tags test_sqlite_only -race -v -count=1 ./internal/...",
+    "timeout_minutes": 30
+  }
+}
