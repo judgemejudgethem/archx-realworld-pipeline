@@ -1,0 +1,32 @@
+{
+  "project_id": "answer",
+  "source": {
+    "repo": "apache/answer",
+    "commit_sha": "dc6589fbe1517b69c7624faa92dfa13555aaee41"
+  },
+  "test": {
+    "language": "go",
+    "runtime_version": "1.25.0",
+    "framework": "go test + node/vitest",
+    "extra_runtimes": [
+      {
+        "language": "node",
+        "runtime_version": "20"
+      }
+    ],
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "npm install -g pnpm@9.7.0",
+      "cd ui && pnpm install --frozen-lockfile",
+      "go mod download"
+    ],
+    "test_command": "go test -v ./... && cd ui && pnpm test",
+    "timeout_minutes": 45
+  }
+}
