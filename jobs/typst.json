@@ -2,7 +2,7 @@
   "project_id": "typst",
   "source": {
     "repo": "typst/typst",
-    "commit_sha": "172df910adba27499c471d187b2b4461ea109828"
+    "commit_sha": "9dfd3a08500b7896045f907433cf7b4b02434fad"
   },
   "test": {
     "language": "rust",

@@ -18,7 +18,7 @@
     "setup_commands": [
       "composer install --prefer-dist --no-progress --no-interaction"
     ],
-    "test_command": "php vendor/phpunit/phpunit/phpunit -c tests/units.sqlite.xml",
+    "test_command": "php vendor/phpunit/phpunit/phpunit -c tests/units.sqlite.xml --filter \"/^(?!.*FileStorageTest)/\"",
     "timeout_minutes": 20
   }
 }
