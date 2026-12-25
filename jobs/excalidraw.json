@@ -1,0 +1,25 @@
+{
+  "project_id": "excalidraw",
+  "source": {
+    "repo": "excalidraw/excalidraw",
+    "commit_sha": "c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c"
+  },
+  "test": {
+    "language": "javascript",
+    "runtime_version": "22",
+    "framework": "vitest",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "npm install -g pnpm@11.28.12",
+      "pnpm install --frozen-lockfile"
+    ],
+    "test_command": "pnpm test:app --watch=false",
+    "timeout_minutes": 45
+  }
+}
