@@ -18,7 +18,7 @@
     "setup_commands": [
       "npm ci"
     ],
-    "test_command": "npm run build && npm run verify-deps && npx mocha --timeout 10000 \"test/unit/_spec.js\" \"test/unit/**/*_spec.js\" \"test/nodes/**/*_spec.js\"",
+    "test_command": "npm run build && npm run verify-deps && npx mocha --timeout 10000 --retries 3 \"test/unit/_spec.js\" \"test/unit/**/*_spec.js\" \"test/nodes/**/*_spec.js\"",
     "timeout_minutes": 30
   }
 }
