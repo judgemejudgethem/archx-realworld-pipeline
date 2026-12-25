@@ -128,7 +128,7 @@ jobs:
         with:
           php-version: ${{ needs.prepare.outputs.php_version }}
           tools: composer
-          extensions: mbstring, pdo_sqlite, sqlite3, gd, xml, curl, zip, intl, bcmath, pdo_mysql, pdo_pgsql, exif
+          extensions: mbstring, pdo_sqlite, sqlite3, gd, xml, curl, zip, intl, bcmath, pdo_mysql, pdo_pgsql, exif, fileinfo, sodium, xsl
           coverage: none
       - name: Set up Ruby
         if: needs.prepare.outputs.needs_ruby == 'true'
@@ -155,4 +155,5 @@ jobs:
             pipeline/results/${{ inputs.project_id }}__*.log
           retention-days: 7
           if-no-files-found: ignore
+
 
