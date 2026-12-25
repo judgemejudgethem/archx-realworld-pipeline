@@ -32,6 +32,14 @@ jobs:
       node_version: ${{ steps.meta.outputs.node_version }}
       needs_go: ${{ steps.meta.outputs.needs_go }}
       go_version: ${{ steps.meta.outputs.go_version }}
+      needs_rust: ${{ steps.meta.outputs.needs_rust }}
+      rust_version: ${{ steps.meta.outputs.rust_version }}
+      needs_php: ${{ steps.meta.outputs.needs_php }}
+      php_version: ${{ steps.meta.outputs.php_version }}
+      needs_ruby: ${{ steps.meta.outputs.needs_ruby }}
+      ruby_version: ${{ steps.meta.outputs.ruby_version }}
+      needs_dotnet: ${{ steps.meta.outputs.needs_dotnet }}
+      dotnet_version: ${{ steps.meta.outputs.dotnet_version }}
     steps:
       - uses: actions/checkout@v4
       - name: Build runner matrix
@@ -48,12 +56,23 @@ jobs:
           test = job["test"]
           override = [p.strip() for p in os.environ.get("PLATFORMS", "").split(",") if p.strip()]
           platforms = override or test["platforms"]
-          defaults = {"python": "3.12", "node": "24", "go": "stable"}
+          defaults = {
+              "python": "3.12", "node": "24", "go": "stable",
+              "rust": "stable", "php": "8.4", "ruby": "3.3", "dotnet": "9.0.x",
+          }
 
           def norm(lang):
               lang = (lang or "python").lower()
               if lang in ("javascript", "typescript", "node", "nodejs"):
                   return "node"
+              if lang in ("rust", "cargo"):
+                  return "rust"
+              if lang in ("php", "composer"):
+                  return "php"
+              if lang in ("ruby", "rb"):
+                  return "ruby"
+              if lang in ("csharp", "c#", "dotnet", "cs"):
+                  return "dotnet"
               return lang
 
           primary = norm(test.get("language", "python"))
@@ -68,12 +87,9 @@ jobs:
           print(f"matrix={json.dumps(matrix)}")
           print(f"language={primary}")
           print(f"runtime_version={runtime_version}")
-          print(f"needs_python={'true' if 'python' in runtimes else 'false'}")
-          print(f"python_version={runtimes.get('python', '')}")
-          print(f"needs_node={'true' if 'node' in runtimes else 'false'}")
-          print(f"node_version={runtimes.get('node', '')}")
-          print(f"needs_go={'true' if 'go' in runtimes else 'false'}")
-          print(f"go_version={runtimes.get('go', '')}")
+          for key in ("python", "node", "go", "rust", "php", "ruby", "dotnet"):
+              print(f"needs_{key}={'true' if key in runtimes else 'false'}")
+              print(f"{key}_version={runtimes.get(key, '')}")
           PY
 
   test:
@@ -101,6 +117,29 @@ jobs:
         with:
           go-version: ${{ needs.prepare.outputs.go_version }}
           cache: false
+      - name: Set up Rust
+        if: needs.prepare.outputs.needs_rust == 'true'
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: ${{ needs.prepare.outputs.rust_version }}
+      - name: Set up PHP
+        if: needs.prepare.outputs.needs_php == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ needs.prepare.outputs.php_version }}
+          tools: composer
+          extensions: mbstring, pdo_sqlite, sqlite3, gd, xml, curl, zip, intl, bcmath, pdo_mysql, pdo_pgsql
+          coverage: none
+      - name: Set up Ruby
+        if: needs.prepare.outputs.needs_ruby == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ needs.prepare.outputs.ruby_version }}
+      - name: Set up .NET
+        if: needs.prepare.outputs.needs_dotnet == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ needs.prepare.outputs.dotnet_version }}
       - name: Run project tests
         env:
           PROJECT_ID: ${{ inputs.project_id }}
