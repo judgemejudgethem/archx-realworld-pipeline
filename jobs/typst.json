@@ -6,7 +6,7 @@
   },
   "test": {
     "language": "rust",
-    "runtime_version": "stable",
+    "runtime_version": "1.95.0",
     "framework": "cargo test",
     "platforms": [
       "ubuntu-latest",
@@ -17,6 +17,9 @@
     "workdir": ".",
     "setup_commands": [],
     "test_command": "cargo test --workspace --no-fail-fast",
-    "timeout_minutes": 60
+    "timeout_minutes": 60,
+    "env": {
+      "RUST_BACKTRACE": "0"
+    }
   }
 }
