@@ -1,0 +1,22 @@
+{
+  "project_id": "typst",
+  "source": {
+    "repo": "typst/typst",
+    "commit_sha": "172df910adba27499c471d187b2b4461ea109828"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --workspace --no-fail-fast",
+    "timeout_minutes": 60
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "project_id": "kanboard",
+  "source": {
+    "repo": "kanboard/kanboard",
+    "commit_sha": "f3f336ecc5f9bbd9ff144da54fbc46fa8fdc33b2"
+  },
+  "test": {
+    "language": "php",
+    "runtime_version": "8.4",
+    "framework": "phpunit",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [
+      "composer install --prefer-dist --no-progress --no-interaction"
+    ],
+    "test_command": "php vendor/phpunit/phpunit/phpunit -c tests/units.sqlite.xml",
+    "timeout_minutes": 20
+  }
+}

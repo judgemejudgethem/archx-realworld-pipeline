@@ -1,0 +1,27 @@
+{
+  "project_id": "jekyll",
+  "source": {
+    "repo": "jekyll/jekyll",
+    "commit_sha": "97c3bdc822df9d5bea4c269b29a28de5a5e29d70"
+  },
+  "test": {
+    "language": "ruby",
+    "runtime_version": "3.4",
+    "framework": "minitest",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "env": {
+      "TZ": "UTC"
+    },
+    "setup_commands": [
+      "bundle install"
+    ],
+    "test_command": "bundle exec rake test",
+    "timeout_minutes": 30
+  }
+}
