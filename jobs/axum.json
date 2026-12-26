@@ -1,0 +1,22 @@
+{
+  "project_id": "axum",
+  "source": {
+    "repo": "tokio-rs/axum",
+    "commit_sha": "de3d9b5265bcf389a9e3a2763fec1b3768c56bc1"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --workspace --all-features --all-targets",
+    "timeout_minutes": 45
+  }
+}

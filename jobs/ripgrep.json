@@ -1,0 +1,22 @@
+{
+  "project_id": "ripgrep",
+  "source": {
+    "repo": "BurntSushi/ripgrep",
+    "commit_sha": "496a9db8afade4e21334133af92fabff15f7cf4e"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --workspace",
+    "timeout_minutes": 40
+  }
+}

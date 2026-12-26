@@ -1,0 +1,22 @@
+{
+  "project_id": "fd",
+  "source": {
+    "repo": "sharkdp/fd",
+    "commit_sha": "d5e53849ce96ee1dd8a9a8daa50942bc820d7811"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --locked",
+    "timeout_minutes": 20
+  }
+}

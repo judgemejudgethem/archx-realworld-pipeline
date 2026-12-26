@@ -1,0 +1,22 @@
+{
+  "project_id": "bat",
+  "source": {
+    "repo": "sharkdp/bat",
+    "commit_sha": "390393c129b69c63780bd54cea89086364827b07"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --locked",
+    "timeout_minutes": 30
+  }
+}

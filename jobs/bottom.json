@@ -1,0 +1,22 @@
+{
+  "project_id": "bottom",
+  "source": {
+    "repo": "ClementTsang/bottom",
+    "commit_sha": "3b04192ea45ed053595990a7e614f3709dadc7a3"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "test_command": "cargo test --locked",
+    "timeout_minutes": 30
+  }
+}
