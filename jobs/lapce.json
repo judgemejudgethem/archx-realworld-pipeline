@@ -1,0 +1,27 @@
+{
+  "project_id": "lapce",
+  "source": {
+    "repo": "lapce/lapce",
+    "commit_sha": "8a529e6251ea5c793d70ef6559b2699cc3def889"
+  },
+  "test": {
+    "language": "rust",
+    "runtime_version": "stable",
+    "framework": "cargo test",
+    "platforms": [
+      "ubuntu-latest",
+      "windows-latest",
+      "macos-15-intel"
+    ],
+    "setup_workdir": ".",
+    "workdir": ".",
+    "setup_commands": [],
+    "setup_commands_by_platform": {
+      "linux": [
+        "sudo make ubuntu-deps"
+      ]
+    },
+    "test_command": "cargo test --profile ci --workspace --frozen --features lapce-app/test-support",
+    "timeout_minutes": 70
+  }
+}
