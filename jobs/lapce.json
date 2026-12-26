@@ -21,7 +21,7 @@
         "sudo make ubuntu-deps"
       ]
     },
-    "test_command": "cargo test --profile ci --workspace --frozen --features lapce-app/test-support",
+    "test_command": "cargo test --profile ci --workspace --locked --features lapce-app/test-support",
     "timeout_minutes": 70
   }
 }
