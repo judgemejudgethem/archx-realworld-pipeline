@@ -123,6 +123,7 @@ jobs:
         with:
           toolchain: ${{ needs.prepare.outputs.rust_version }}
           build-warnings: warn
+          rustflags: ""
       - name: Set up PHP
         if: needs.prepare.outputs.needs_php == 'true'
         uses: shivammathur/setup-php@v2
@@ -156,6 +157,7 @@ jobs:
             pipeline/results/${{ inputs.project_id }}__*.log
           retention-days: 7
           if-no-files-found: ignore
+
 
 
 
